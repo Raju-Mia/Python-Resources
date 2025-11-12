@@ -1,0 +1,11 @@
+version: '3.8'
+
+services:
+  mailhog:
+    image: mailhog/mailhog
+    container_name: mailhog
+    ports:
+      - "1025:1025" # SMTP port for your application to send emails to
+      - "8025:8025" # Web UI for viewing captured emails
+    logging:
+      driver: 'none'
