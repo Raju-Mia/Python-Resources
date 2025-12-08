@@ -1,0 +1,304 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      HD Reel Downloader - Download Facebook, Instagram & YouTube Reels
+    </title>
+    <meta
+      name="description"
+      content="Download HD Reels from Facebook, Instagram, and YouTube. Fast, free, and easy-to-use Reel downloader with up to 1080p quality."
+    />
+
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <!-- Bootstrap Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css"
+    />
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{% static 'styles.css' %}" />
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav
+      class="navbar navbar-expand-lg navbar-dark bg-gradient-primary sticky-top"
+    >
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center" href="#">
+          <i class="bi bi-cloud-download-fill me-2 fs-3"></i>
+          <span class="fw-bold">HD Reel Downloader</span>
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+              <a class="nav-link active" href="#home">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#features">Features</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#supported">Supported Platforms</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-lg-12 text-center">
+            <div class="hero-content">
+              <h1 class="display-3 fw-bold mb-4 animate-fade-in">
+                Download <span class="text-gradient">HD Reels</span> Instantly
+              </h1>
+              <p class="lead mb-5 text-muted">
+                Save your favorite Reels and videos from Facebook, Instagram,
+                and YouTube in stunning HD quality - fast, free, and easy!
+              </p>
+
+              <!-- Download Form -->
+              <div class="download-card">
+                <div class="card shadow-lg border-0">
+                  <div class="card-body p-4">
+                    <form id="downloadForm">
+                      <div class="input-group input-group-lg mb-3">
+                        <span class="input-group-text bg-white border-end-0">
+                          <i class="bi bi-link-45deg text-primary"></i>
+                        </span>
+                        <input
+                          type="url"
+                          class="form-control border-start-0 ps-0"
+                          id="videoUrl"
+                          placeholder="Paste Reel or video URL here (Facebook, Instagram, YouTube...)"
+                          required
+                        />
+                      </div>
+
+                      <div class="d-grid gap-2">
+                        <button
+                          type="submit"
+                          class="btn btn-primary btn-lg btn-download"
+                          id="downloadBtn"
+                        >
+                          <i class="bi bi-download me-2"></i>
+                          Download HD Reel
+                        </button>
+                      </div>
+                    </form>
+
+                    <!-- Platform Detection Display -->
+                    <div id="platformDetected" class="mt-3 d-none">
+                      <div
+                        class="alert alert-info d-flex align-items-center"
+                        role="alert"
+                      >
+                        <i class="bi bi-info-circle-fill me-2"></i>
+                        <div>
+                          Platform detected: <strong id="platformName"></strong>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Progress Bar -->
+                    <div id="progressContainer" class="mt-3 d-none">
+                      <div class="d-flex justify-content-between mb-2">
+                        <span class="text-muted">Processing...</span>
+                        <span class="text-muted" id="progressPercent">0%</span>
+                      </div>
+                      <div class="progress" style="height: 8px">
+                        <div
+                          class="progress-bar progress-bar-striped progress-bar-animated"
+                          role="progressbar"
+                          id="progressBar"
+                          style="width: 0%"
+                        ></div>
+                      </div>
+                    </div>
+
+                    <!-- Success Message -->
+                    <div id="successMessage" class="mt-3 d-none">
+                      <div
+                        class="alert alert-success d-flex align-items-center"
+                        role="alert"
+                      >
+                        <i class="bi bi-check-circle-fill me-2"></i>
+                        <div>
+                          Video ready! Your download will start automatically.
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Error Message -->
+                    <div id="errorMessage" class="mt-3 d-none">
+                      <div
+                        class="alert alert-danger d-flex align-items-center"
+                        role="alert"
+                      >
+                        <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                        <div id="errorText">
+                          Unable to process video. Please check the URL and try
+                          again.
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Supported Platforms -->
+    <section id="supported" class="py-5 bg-light">
+      <div class="container">
+        <div class="text-center mb-5">
+          <h2 class="fw-bold mb-3">Supported Platforms</h2>
+          <p class="text-muted">
+            Download HD Reels and videos from top social media platforms
+          </p>
+        </div>
+        <div class="row g-4">
+          <div class="col-md-4">
+            <div class="platform-card card h-100 border-0 shadow-sm">
+              <div class="card-body text-center p-4">
+                <div class="platform-icon youtube mb-3">
+                  <i class="bi bi-youtube"></i>
+                </div>
+                <h5 class="fw-bold">YouTube</h5>
+                <p class="text-muted mb-0">
+                  Download Shorts and videos up to 1080p HD quality
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="platform-card card h-100 border-0 shadow-sm">
+              <div class="card-body text-center p-4">
+                <div class="platform-icon facebook mb-3">
+                  <i class="bi bi-facebook"></i>
+                </div>
+                <h5 class="fw-bold">Facebook</h5>
+                <p class="text-muted mb-0">
+                  Save Facebook Reels and videos in HD
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="platform-card card h-100 border-0 shadow-sm">
+              <div class="card-body text-center p-4">
+                <div class="platform-icon instagram mb-3">
+                  <i class="bi bi-instagram"></i>
+                </div>
+                <h5 class="fw-bold">Instagram</h5>
+                <p class="text-muted mb-0">
+                  Download Instagram Reels and posts effortlessly
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-5">
+      <div class="container">
+        <div class="text-center mb-5">
+          <h2 class="fw-bold mb-3">Why Choose Our HD Reel Downloader?</h2>
+          <p class="text-muted">
+            The fastest and easiest way to save your favorite Reels
+          </p>
+        </div>
+        <div class="row g-4">
+          <div class="col-md-3 col-sm-6">
+            <div class="feature-item text-center">
+              <div class="feature-icon mb-3">
+                <i class="bi bi-lightning-charge-fill"></i>
+              </div>
+              <h5 class="fw-bold">Super Fast</h5>
+              <p class="text-muted">Download Reels in seconds, not minutes</p>
+            </div>
+          </div>
+          <div class="col-md-3 col-sm-6">
+            <div class="feature-item text-center">
+              <div class="feature-icon mb-3">
+                <i class="bi bi-hd-fill"></i>
+              </div>
+              <h5 class="fw-bold">HD Quality</h5>
+              <p class="text-muted">
+                Up to 1080p resolution for crystal clear videos
+              </p>
+            </div>
+          </div>
+          <div class="col-md-3 col-sm-6">
+            <div class="feature-item text-center">
+              <div class="feature-icon mb-3">
+                <i class="bi bi-shield-check-fill"></i>
+              </div>
+              <h5 class="fw-bold">100% Safe</h5>
+              <p class="text-muted">Secure downloads with no malware or ads</p>
+            </div>
+          </div>
+          <div class="col-md-3 col-sm-6">
+            <div class="feature-item text-center">
+              <div class="feature-icon mb-3">
+                <i class="bi bi-phone-fill"></i>
+              </div>
+              <h5 class="fw-bold">All Devices</h5>
+              <p class="text-muted">Works on mobile, tablet, and desktop</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-6 text-center text-md-start">
+            <p class="mb-0">
+              &copy; 2025 HD Reel Downloader. All rights reserved.
+            </p>
+          </div>
+          <div class="col-md-6 text-center text-md-end">
+            <p class="mb-0">
+              Made with <i class="bi bi-heart-fill text-danger"></i> for content
+              creators
+            </p>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="{% static 'script.js' %}"></script>
+  </body>
+</html>
